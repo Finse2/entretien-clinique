@@ -1,0 +1,31 @@
+ENTRETIEN CLINIQUE / SUIVI — iPad
+================================
+
+Version native SwiftUI pour iPadOS 16 ou plus récent.
+Aucune dépendance externe et aucune transmission de données par l'application.
+
+UTILISER DIRECTEMENT SUR iPAD
+1. Installez l'application gratuite Swift Playground d'Apple depuis l'App Store.
+2. Enregistrez le ZIP dans Fichiers et touchez-le pour le décompresser.
+3. Dans Swift Playground, choisissez Parcourir, ouvrez le dossier décompressé
+   puis EntretienClinique.swiftpm.
+4. Touchez Exécuter / Run (le triangle) pour lancer le formulaire.
+   Les données ne sont pas enregistrées par ce formulaire.
+5. Pour une installation indépendante hors de Swift Playground, ouvrez
+   le projet dans Xcode sur Mac et configurez une signature Apple pour votre iPad.
+
+Le fichier EntretienClinique.swiftpm est un projet natif, pas un IPA signé.
+Le code natif n'a pas été compilé sur un appareil Apple dans cet environnement.
+
+FONCTIONNEMENT
+Le paragraphe ne reprend que les champs renseignés. Les deux sélections
+opposées sur le projet de passage à l'acte sont signalées.
+Vérifiez la note avant de la copier dans le dossier clinique.
+La copie native est configurée pour le presse-papiers local de l'appareil.
+La commande Réinitialiser efface les champs, mais pas le presse-papiers.
+
+ALTERNATIVE
+Le fichier séparé EntretienClinique-iPad.html est autonome et ne nécessite
+aucun serveur. Ouvrez-le dans un lecteur HTML qui autorise JavaScript.
+L'aperçu Fichiers d'iPadOS peut bloquer JavaScript ou l'accès au presse-papiers ;
+utilisez alors le projet Swift Playground ou la sélection manuelle.

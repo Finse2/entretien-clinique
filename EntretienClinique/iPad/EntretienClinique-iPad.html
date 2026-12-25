@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Entretien clinique / Suivi</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f5f7;--card:#fff;--line:#dce4e9;--ink:#243447;--muted:#526576;--accent:#176b72;--field:#f8fafc;--soft:#e6f4f3;--danger:#a42e38}
+@media(prefers-color-scheme:dark){:root{--bg:#111820;--card:#202a33;--line:#46535e;--ink:#eff5f7;--muted:#b4c3ce;--accent:#67c9c7;--field:#18212a;--soft:#25414a;--danger:#ff8b91}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,1380px);margin:auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 20px}
+h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em;line-height:1.2;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 18px;color:var(--accent);line-height:1.3}
+p{margin:0}.subtitle,.hint,.status{font-size:14px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:950px){.layout{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);align-items:start}.output{position:sticky;top:18px}}
+section{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+label.field{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+.fieldgroup{margin-bottom:17px}.fieldgroup:last-child{margin-bottom:0}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:48px;outline-offset:3px}
+textarea{resize:vertical;min-height:92px;line-height:1.45}
+select{appearance:auto;white-space:normal}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:600;font-size:15px;margin-bottom:4px;padding:0}
+.check{display:flex;align-items:center;gap:12px;padding:9px 3px;min-height:44px;cursor:pointer;line-height:1.3}
+.check input{flex-shrink:0;width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.check span{flex:1}
+button{border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:600 16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:48px;padding:12px 14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:#176b72;color:white;border-color:#176b72}
+button.danger{color:var(--danger)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.actions .primary{grid-column:1/-1}
+.actions .danger{grid-column:1/-1}
+#resultat{min-height:240px;padding:14px;margin-top:12px;-webkit-user-select:text;user-select:text}
+#erreur{display:none;margin:12px 0;color:var(--danger);font-weight:600}
+#erreur.visible{display:block}
+@media(max-width:500px){header{align-items:flex-start}header>button{padding:10px;min-height:44px}section{padding:14px}.actions{grid-template-columns:1fr}.actions .primary,.actions .danger{grid-column:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Entretien clinique / Suivi</h1><p class="subtitle">Formulaire local · Aucun enregistrement automatique</p></div>
+<button class="primary" type="button" id="genererHaut">Générer</button>
+</header>
+<noscript><section>Ce formulaire nécessite JavaScript. Ouvrez-le dans un navigateur ou utilisez l'application Swift Playground.</section></noscript>
+<div class="layout">
+<form id="fiche" autocomplete="off">
+<section>
+<h2>Informations générales</h2>
+<div class="fieldgroup"><label class="field" for="nom">Nom / Prénom</label><input id="nom" type="text" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+<div class="fieldgroup"><label class="field" for="type">Type de suivi</label><select id="type">
+<option value="">-- Sélectionner --</option><option>HDJ M1</option><option>HDJ M2</option><option>HDJ M3</option><option>premier entretien orienté par les professionnel(le)s du service</option><option>entretien de suivi psychothérapeutique</option>
+</select></div>
+<div class="fieldgroup"><label class="field" for="demande">Demande (motif / demande exprimée)</label><textarea id="demande" rows="3" spellcheck="false"></textarea></div>
+</section>
+<section>
+<h2>Évaluation clinique</h2>
+<div class="fieldgroup"><label class="field" for="humeur">Humeur</label><select id="humeur"><option value="">-- Sélectionner --</option><option>Oui (symptomatologie dépressive observée)</option><option>Non (aucune symptomatologie dépressive observée)</option></select></div>
+<div class="fieldgroup"><label class="field" for="anxiete">Anxiété</label><select id="anxiete"><option value="">-- Sélectionner --</option><option>Oui</option><option>Non</option></select></div>
+<div class="fieldgroup"><label class="field" for="idees">Idées suicidaires</label><select id="idees"><option value="">-- Sélectionner --</option><option>Oui</option><option>Non</option></select></div>
+<fieldset class="fieldgroup"><legend>Éléments associés (multi-choix)</legend><p class="hint">Cochez ce qui s’applique.</p>
+<label class="check"><input type="checkbox" name="associations" id="projet" value="Un projet clair de passage à l'acte"><span>Un projet clair de passage à l'acte</span></label>
+<label class="check"><input type="checkbox" name="associations" value="Des facteurs de protection"><span>Des facteurs de protection</span></label>
+<label class="check"><input type="checkbox" name="associations" value="Des antécédents de passage à l'acte"><span>Des antécédents de passage à l'acte</span></label>
+<label class="check"><input type="checkbox" name="associations" value="Des moyens létaux à disposition"><span>Des moyens létaux à disposition</span></label>
+<label class="check"><input type="checkbox" name="associations" id="sansprojet" value="Sans projet de passage à l'acte"><span>Sans projet de passage à l'acte</span></label>
+</fieldset>
+<div class="fieldgroup"><label class="field" for="complement">Complément (idées suicidaires / précisions)</label><textarea id="complement" rows="3" spellcheck="false"></textarea></div>
+<div class="fieldgroup"><label class="field" for="remarque">Remarque complémentaire (entretien clinique)</label><textarea id="remarque" rows="3" spellcheck="false"></textarea></div>
+</section>
+<section>
+<h2>Travail thérapeutique</h2>
+<fieldset class="fieldgroup"><legend>Axes ACT (multi-choix)</legend><p class="hint">Cochez ce qui s’applique.</p>
+<label class="check"><input type="checkbox" name="axes" value="Le désespoir créatif"><span>Le désespoir créatif</span></label>
+<label class="check"><input type="checkbox" name="axes" value="Les valeurs"><span>Les valeurs</span></label>
+<label class="check"><input type="checkbox" name="axes" value="Les actions engagées"><span>Les actions engagées</span></label>
+<label class="check"><input type="checkbox" name="axes" value="La défusion"><span>La défusion</span></label>
+<label class="check"><input type="checkbox" name="axes" value="Le contact avec l'instant présent"><span>Le contact avec l'instant présent</span></label>
+<label class="check"><input type="checkbox" name="axes" value="L'acceptation"><span>L'acceptation</span></label>
+<label class="check"><input type="checkbox" name="axes" value="Le soi comme contexte"><span>Le soi comme contexte</span></label>
+</fieldset>
+<div class="fieldgroup"><label class="field" for="travail">Commentaire (travail thérapeutique)</label><textarea id="travail" rows="3" spellcheck="false"></textarea></div>
+<div class="fieldgroup"><label class="field" for="tache">Tâche à domicile</label><select id="tache"><option value="">-- Sélectionner --</option><option>Oui</option><option>Non</option></select></div>
+<div class="fieldgroup"><label class="field" for="rdv">Programmation d'un nouveau RDV</label><select id="rdv"><option value="">-- Sélectionner --</option><option>Oui</option><option>Non</option></select></div>
+<div class="fieldgroup"><label class="field" for="transmission">Commentaire fin / transmission</label><textarea id="transmission" rows="3" spellcheck="false"></textarea></div>
+</section>
+</form>
+<aside class="output" aria-label="Paragraphe final">
+<section id="sortie">
+<h2><label for="resultat">Paragraphe final (à copier)</label></h2>
+<p class="hint">Vérifiez le texte avant de le copier dans le dossier clinique.</p>
+<textarea id="resultat" readonly rows="12" placeholder="Le paragraphe apparaîtra ici." spellcheck="false" autocomplete="off"></textarea>
+<p id="erreur" role="alert"></p>
+<div class="actions">
+<button type="button" class="primary" id="generer">Générer</button>
+<button type="button" id="selectionner" disabled>Sélectionner tout</button>
+<button type="button" id="copier" disabled>Copier</button>
+<button type="button" class="danger" id="reinitialiser">Réinitialiser</button>
+</div>
+<p class="status" id="statut" role="status">Renseignez le formulaire, puis touchez Générer.</p>
+<p class="hint" style="margin-top:10px">Astuce iPad : appui long dans la zone → « Sélectionner tout » → « Copier ».</p>
+</section>
+</aside>
+</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const form=$("fiche"), resultat=$("resultat"), statut=$("statut"), erreur=$("erreur");
+const selected=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:checked'),e=>e.value).join(" ; ");
+function active(ok){$("copier").disabled=!ok;$("selectionner").disabled=!ok}
+function alerte(texte){erreur.textContent=texte;erreur.classList.toggle("visible",Boolean(texte))}
+function phrase(prefix,texte){
+  const v=texte.trim().replace(/\s+/gu," ");
+  return v?prefix+v+(/[.!?…]$/u.test(v)?"":"."):"";
+}
+function generer(scroll){
+  alerte("");
+  if ($("projet").checked&&$("sansprojet").checked){
+    resultat.value="";active(false);
+    alerte("Sélections contradictoires : vérifiez les deux options concernant le projet de passage à l'acte.");
+    statut.textContent="Vérifiez les éléments associés.";
+    $("sortie").scrollIntoView({block:"start",behavior:"smooth"});return false;
+  }
+  const valeurs=[
+    ["Nom / Prénom : ",$("nom").value],["Type de suivi : ",$("type").value],
+    ["Demande exprimée : ",$("demande").value],["Humeur : ",$("humeur").value],
+    ["Anxiété : ",$("anxiete").value],["Idées suicidaires : ",$("idees").value],
+    ["Éléments associés : ",selected("associations")],
+    ["Précisions concernant les idées suicidaires : ",$("complement").value],
+    ["Remarque clinique complémentaire : ",$("remarque").value],
+    ["Axes ACT abordés : ",selected("axes")],["Travail thérapeutique : ",$("travail").value],
+    ["Tâche à domicile : ",$("tache").value],["Programmation d'un nouveau RDV : ",$("rdv").value],
+    ["Commentaire de fin / transmission : ",$("transmission").value]
+  ];
+  resultat.value=valeurs.map(([prefix,valeur])=>phrase(prefix,valeur)).filter(Boolean).join(" ");
+  active(Boolean(resultat.value));
+  statut.textContent=resultat.value?"Paragraphe généré. Vérifiez le contenu avant de le copier.":"Renseignez au moins un champ.";
+  if(scroll) $("sortie").scrollIntoView({block:"start",behavior:"smooth"});
+  return Boolean(resultat.value);
+}
+function selectText(){
+  if(!resultat.value)return;
+  resultat.focus();resultat.select();resultat.setSelectionRange(0,resultat.value.length);
+}
+function copierSecours(){
+  selectText();
+  try{if(document.execCommand("copy")){statut.textContent="Paragraphe copié.";return;}}catch(e){}
+  statut.textContent="Copie automatique indisponible : appui long sur le texte, puis « Sélectionner tout » et « Copier ».";
+}
+function copier(){
+  if(!resultat.value)return;
+  if(navigator.clipboard && typeof navigator.clipboard.writeText==="function"){
+    navigator.clipboard.writeText(resultat.value).then(
+      ()=>{statut.textContent="Paragraphe copié.";},copierSecours);
+  }else{copierSecours();}
+}
+function invalider(){
+  if(resultat.value){resultat.value="";statut.textContent="Formulaire modifié : générez à nouveau le paragraphe.";}
+  active(false);alerte("");
+}
+function reinitialiser(){
+  const contenu=resultat.value||Array.from(form.elements).some(e=>e.type==="checkbox"?e.checked:e.value.trim());
+  if(contenu&&!window.confirm("Effacer tous les champs et le paragraphe ? Le presse-papiers ne sera pas effacé."))return;
+  form.reset();resultat.value="";active(false);alerte("");statut.textContent="Formulaire réinitialisé.";
+}
+form.addEventListener("submit",e=>e.preventDefault());
+form.addEventListener("input",invalider);form.addEventListener("change",invalider);
+$("generer").addEventListener("click",()=>generer(false));
+$("genererHaut").addEventListener("click",()=>generer(true));
+$("selectionner").addEventListener("click",()=>{selectText();statut.textContent="Paragraphe sélectionné."});
+$("copier").addEventListener("click",copier);
+$("reinitialiser").addEventListener("click",reinitialiser);
+</script>
+</body>
+</html>
